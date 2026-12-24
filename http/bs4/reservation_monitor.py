@@ -483,7 +483,7 @@ class ReservationMonitor:
 				available_rooms = date_info.get(ReservationMonitorKey.AVAILABLE_ROOMS, {})
 				for room in available_rooms:
 					reservation_list_str += f"\n   • {room}"
-				self.logger.info(reservation_list_str)
+			self.logger.info(reservation_list_str)
 
 
 	def get_reservation_data(self, url: str) -> Optional[str]:
