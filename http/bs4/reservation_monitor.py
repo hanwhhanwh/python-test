@@ -500,7 +500,7 @@ class ReservationMonitor:
 			headers = {
 				ReservationMonitorKey.USER_AGENT: self.user_agent
 			}
-			response = requests.get(url, headers=headers)
+			response = requests.get(url, headers=headers, timeout=30)
 			response.encoding = 'utf-8'
 			response.raise_for_status()
 			return response.text
