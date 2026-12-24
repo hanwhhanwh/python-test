@@ -6,6 +6,7 @@ http/bs4/html/
 http/bs4/scripts/
 http/hello/static/
 logs/
+.tmp/
 
 cv/dnn/yolov4-tiny.weights
 cv/dnn/yolov4.weights
