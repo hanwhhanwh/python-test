@@ -483,7 +483,7 @@ class ReservationMonitor:
 				available_rooms = date_info.get(ReservationMonitorKey.AVAILABLE_ROOMS, {})
 				for room in available_rooms:
 					reservation_list_str += f"\n   • {room}"
-				self.logger.info(reservation_list_str)
+			self.logger.info(reservation_list_str)
 
 
 	def get_reservation_data(self, url: str) -> Optional[str]:
@@ -500,7 +500,7 @@ class ReservationMonitor:
 			headers = {
 				ReservationMonitorKey.USER_AGENT: self.user_agent
 			}
-			response = requests.get(url, headers=headers)
+			response = requests.get(url, headers=headers, timeout=30)
 			response.encoding = 'utf-8'
 			response.raise_for_status()
 			return response.text
@@ -520,7 +520,7 @@ class ReservationMonitor:
 		year = datetime.now().year
 		month = datetime.now().month
 		current_month = datetime(year, month, 1)
-		next_month = datetime(year, month + 1, 1) if (month != 12) else datetime(year + 1, month, 1)
+		next_month = datetime(year, month + 1, 1) if (month != 12) else datetime(year + 1, 1, 1)
 
 		target_list_len = len(self.target_list)
 		for target_index, target in enumerate(self.target_list):
