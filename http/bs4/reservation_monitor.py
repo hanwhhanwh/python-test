@@ -520,7 +520,7 @@ class ReservationMonitor:
 		year = datetime.now().year
 		month = datetime.now().month
 		current_month = datetime(year, month, 1)
-		next_month = datetime(year, month + 1, 1) if (month != 12) else datetime(year + 1, month, 1)
+		next_month = datetime(year, month + 1, 1) if (month != 12) else datetime(year + 1, 1, 1)
 
 		target_list_len = len(self.target_list)
 		for target_index, target in enumerate(self.target_list):
